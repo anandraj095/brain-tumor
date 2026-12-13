@@ -4,7 +4,7 @@ An end-to-end, fault-tolerant pipeline that takes raw scanner DICOM exports of b
 and produces co-registered, bias-corrected images plus **quantitative DSC-MRI perfusion maps**
 (rCBV, rCBF, MTT, Tmax, TTP, K2) with automatic quality control.
 
-Developed at **SBI Lab, IIIT-Delhi** in collaboration with **AIIMS New Delhi**
+Developed at **SBI Lab, IIIT-Delhi** in collaboration with **AIIMS New Delhi**, **May 2026 – Jul 2026**
 (project: *Multimodal Brain Tumour MRI Dataset Curation and Analysis*; guides: Dr. Ajay Garg, AIIMS and Prof. Anubha Gupta, IIIT-Delhi)
 for a clinical 3T brain-tumour protocol (T1, T1c, T2, FLAIR, DSC, DCE, ASL, DTI, SWI, APT).
 Patient data cannot be shared, so the pipeline is **validated end to end on a synthetic phantom with known
