@@ -1,0 +1,16 @@
+{
+    "Name": "Brain tumour multiparametric MRI (clinical 3T protocol)",
+    "GeneratedBy": [
+        {
+            "Name": "BIDScoin",
+            "Version": "4.6.2",
+            "Description:": "A versatile GUI application suite that converts source datasets to BIDS",
+            "CodeURL": "https://github.com/Donders-Institute/bidscoin"
+        }
+    ],
+    "BIDSVersion": "1.10.0",
+    "DatasetType": "raw",
+    "ReferencesAndLinks": [
+        "https://github.com/Donders-Institute/bidscoin"
+    ]
+}

@@ -1,0 +1,1535 @@
+$schema: schema.json
+Options:
+  bidscoin:
+    version: 4.6.2
+    subprefix: sub-
+    sesprefix: ses-
+    bidsignore:
+    - extra_data/
+    - sub-*_ct.*
+    - swi/
+    unknowntypes:
+    - extra_data
+    - swi
+    ignoretypes:
+    - exclude
+    anon: y
+    stripsuffix: y
+    unzip:
+  plugins:
+    dcm2niix2bids:
+      command: dcm2niix
+      args: -b y -z y -i n -l n
+      meta:
+      - .json
+      - .tsv
+      - .tsv.gz
+      fallback: y
+    events2bids:
+      extraInfo: 7
+      meta:
+      - .json
+
+DICOM:
+  participant:
+    participant_id:
+      value: <<filepath:/source_dataset/sub-(.*?)/>>
+      meta:
+        Description: The unique participant identifier of the form sub-<label>, matching a participant entity found in the dataset
+    session_id:
+      value: <<filepath:/source_dataset/sub-.*?/ses-(.*?)/>>
+      meta:
+        Description: The session identifier of the form ses-<label>, matching a session found in the dataset
+    age<<session_id>>:
+      value: <<PatientAge>>
+      meta:
+        Description: Age of the participant at the time of the acquired session
+        Units: year
+    sex:
+      value: <<PatientSex>>
+      meta:
+        Description: Sex of the participant
+        Levels:
+          M: male
+          F: female
+          O: other
+    height:
+      value: <<PatientSize>>
+      meta:
+        Description: Height of the participant
+        Units: meter
+    weight:
+      value: <<PatientWeight>>
+      meta:
+        Description: Weight of the participant
+        Units: kilogram
+
+  anat:
+  - provenance: /path/to/source_dataset/sub-001/ses-1/APT_10slices/IM-0019-0001.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles:
+    attributes:
+      Modality: MR
+      ProtocolName: WIP APT_10slices
+      SeriesDescription: APT_10slices
+      ImageType: '[''ORIGINAL'', ''PRIMARY'', ''M_SE'', ''M'', ''SE'']'
+      SequenceName: ''
+      PulseSequenceName: TSE
+      SequenceVariant: SK
+      ScanningSequence: SE
+      EchoPulseSequence: SPIN
+      MRAcquisitionType: 3D
+      SliceThickness: '6'
+      FlipAngle: '90'
+      EchoNumbers: '1'
+      EchoTime: '7.825'
+      EffectiveEchoTime: ''
+      RepetitionTime: '5925.35400390625'
+      InPlanePhaseEncodingDirection: ROW
+    bids:
+      task:
+      acq: APT
+      ce:
+      rec:
+      run: <<>>
+      echo: ''
+      part:
+      - ''
+      - mag
+      - phase
+      - real
+      - imag
+      - 0
+      chunk:
+      suffix: apt
+    meta: {}
+    events: {}
+
+  - provenance: /path/to/source_dataset/sub-001/ses-1/Ax_3D_T1_TFE/IM-0004-0001.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles:
+    attributes:
+      Modality: MR
+      ProtocolName: WIP Ax 3D T1 TFE
+      SeriesDescription: Ax 3D T1 TFE
+      ImageType: '[''ORIGINAL'', ''PRIMARY'', ''M_FFE'', ''M'', ''FFE'']'
+      SequenceName: ''
+      PulseSequenceName: T1TFE
+      SequenceVariant: MP
+      ScanningSequence: GR
+      EchoPulseSequence: GRADIENT
+      MRAcquisitionType: 3D
+      SliceThickness: '1'
+      FlipAngle: '8'
+      EchoNumbers: '1'
+      EchoTime: '2.938'
+      EffectiveEchoTime: ''
+      RepetitionTime: '6.53940010070800'
+      InPlanePhaseEncodingDirection: COL
+    bids:
+      task:
+      acq: ''
+      ce:
+      rec:
+      run: <<>>
+      echo: ''
+      part:
+      - ''
+      - mag
+      - phase
+      - real
+      - imag
+      - 0
+      chunk:
+      suffix: T1w
+    meta: {}
+    events: {}
+
+  - provenance: /path/to/source_dataset/sub-001/ses-1/Ax_3D_T1_TFE_+C/IM-0032-0001.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles:
+    attributes:
+      Modality: MR
+      ProtocolName: WIP Ax 3D T1 TFE  +C
+      SeriesDescription: Ax 3D T1 TFE  +C
+      ImageType: '[''ORIGINAL'', ''PRIMARY'', ''M_FFE'', ''M'', ''FFE'']'
+      SequenceName: ''
+      PulseSequenceName: T1TFE
+      SequenceVariant: MP
+      ScanningSequence: GR
+      EchoPulseSequence: GRADIENT
+      MRAcquisitionType: 3D
+      SliceThickness: '1'
+      FlipAngle: '8'
+      EchoNumbers: '1'
+      EchoTime: '2.938'
+      EffectiveEchoTime: ''
+      RepetitionTime: '6.53940010070800'
+      InPlanePhaseEncodingDirection: COL
+    bids:
+      task:
+      acq: ''
+      ce: gadolinium
+      rec:
+      run: <<>>
+      echo: ''
+      part:
+      - ''
+      - mag
+      - phase
+      - real
+      - imag
+      - 0
+      chunk:
+      suffix: T1w
+    meta:
+      ContrastBolusIngredient: gadolinium
+    events: {}
+
+  - provenance: /path/to/source_dataset/sub-001/ses-1/Ax_T2_TSE_THIN/IM-0029-0001.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles:
+    attributes:
+      Modality: MR
+      ProtocolName: WIP Ax T2 TSE THIN
+      SeriesDescription: Ax T2 TSE THIN
+      ImageType: '[''ORIGINAL'', ''PRIMARY'', ''M_SE'', ''M'', ''SE'']'
+      SequenceName: ''
+      PulseSequenceName: TSE
+      SequenceVariant: SK
+      ScanningSequence: SE
+      EchoPulseSequence: SPIN
+      MRAcquisitionType: 2D
+      SliceThickness: '3'
+      FlipAngle: '90'
+      EchoNumbers: '1'
+      EchoTime: '80'
+      EffectiveEchoTime: ''
+      RepetitionTime: '3583.86401367187'
+      InPlanePhaseEncodingDirection: ROW
+    bids:
+      task:
+      acq: ax
+      ce:
+      rec:
+      run: <<>>
+      echo: ''
+      part:
+      - ''
+      - mag
+      - phase
+      - real
+      - imag
+      - 0
+      chunk:
+      suffix: T2w
+    meta: {}
+    events: {}
+
+  - provenance: /path/to/source_dataset/sub-001/ses-1/Cor_T2_TSE_THIN/IM-0030-0001.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles:
+    attributes:
+      Modality: MR
+      ProtocolName: WIP Cor T2 TSE THIN
+      SeriesDescription: Cor T2 TSE THIN
+      ImageType: '[''ORIGINAL'', ''PRIMARY'', ''M_SE'', ''M'', ''SE'']'
+      SequenceName: ''
+      PulseSequenceName: TSE
+      SequenceVariant: SK
+      ScanningSequence: SE
+      EchoPulseSequence: SPIN
+      MRAcquisitionType: 2D
+      SliceThickness: '3'
+      FlipAngle: '90'
+      EchoNumbers: '1'
+      EchoTime: '80'
+      EffectiveEchoTime: ''
+      RepetitionTime: '3733.5341796875'
+      InPlanePhaseEncodingDirection: ROW
+    bids:
+      task:
+      acq: cor
+      ce:
+      rec:
+      run: <<>>
+      echo: ''
+      part:
+      - ''
+      - mag
+      - phase
+      - real
+      - imag
+      - 0
+      chunk:
+      suffix: T2w
+    meta: {}
+    events: {}
+
+  - provenance: /path/to/source_dataset/sub-001/ses-1/Sag_3D_FLAIR_CS/IM-0001-0001.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles:
+    attributes:
+      Modality: MR
+      ProtocolName: WIP Sag 3D FLAIR CS
+      SeriesDescription: Sag 3D FLAIR CS
+      ImageType: '[''ORIGINAL'', ''PRIMARY'', ''M_IR'', ''M'', ''IR'']'
+      SequenceName: ''
+      PulseSequenceName: TIR
+      SequenceVariant: SK
+      ScanningSequence: IR
+      EchoPulseSequence: SPIN
+      MRAcquisitionType: 3D
+      SliceThickness: '1.1'
+      FlipAngle: '90'
+      EchoNumbers: '1'
+      EchoTime: '340'
+      EffectiveEchoTime: ''
+      RepetitionTime: '4800'
+      InPlanePhaseEncodingDirection: ROW
+    bids:
+      task:
+      acq: ''
+      ce:
+      rec:
+      run: <<>>
+      echo: ''
+      part:
+      - ''
+      - mag
+      - phase
+      - real
+      - imag
+      - 0
+      chunk:
+      suffix: FLAIR
+    meta: {}
+    events: {}
+
+  - provenance: /path/to/source_dataset/sub-001/ses-1/refer_10_SSh/IM-0024-0001.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles:
+    attributes:
+      Modality: MR
+      ProtocolName: WIP refer_10_SSh
+      SeriesDescription: refer_10_SSh
+      ImageType: '[''ORIGINAL'', ''PRIMARY'', ''M_FFE'', ''M'', ''FFE'']'
+      SequenceName: ''
+      PulseSequenceName: T1TFE
+      SequenceVariant: SP
+      ScanningSequence: GR
+      MRAcquisitionType: 3D
+      SliceThickness: '3'
+      FlipAngle: '10'
+      EchoNumbers: '1'
+      EchoTime: '1.886'
+      EffectiveEchoTime: ''
+      RepetitionTime: '10'
+      InPlanePhaseEncodingDirection: ROW
+    bids:
+      task:
+      acq: ''
+      ce:
+      rec:
+      run: <<>>
+      echo: ''
+      flip: '3'
+      part:
+      - ''
+      - mag
+      - phase
+      - real
+      - imag
+      - 0
+      chunk:
+      suffix: VFA
+    meta: {}
+    events: {}
+
+  - provenance: /path/to/source_dataset/sub-001/ses-1/refer_20_SSh/IM-0025-0001.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles:
+    attributes:
+      Modality: MR
+      ProtocolName: WIP refer_20_SSh
+      SeriesDescription: refer_20_SSh
+      ImageType: '[''ORIGINAL'', ''PRIMARY'', ''M_FFE'', ''M'', ''FFE'']'
+      SequenceName: ''
+      PulseSequenceName: T1TFE
+      SequenceVariant: SP
+      ScanningSequence: GR
+      MRAcquisitionType: 3D
+      SliceThickness: '3'
+      FlipAngle: '20'
+      EchoNumbers: '1'
+      EchoTime: '1.921'
+      EffectiveEchoTime: ''
+      RepetitionTime: '10'
+      InPlanePhaseEncodingDirection: ROW
+    bids:
+      task:
+      acq: ''
+      ce:
+      rec:
+      run: <<>>
+      echo: ''
+      flip: '4'
+      part:
+      - ''
+      - mag
+      - phase
+      - real
+      - imag
+      - 0
+      chunk:
+      suffix: VFA
+    meta: {}
+    events: {}
+
+  - provenance: /path/to/source_dataset/sub-001/ses-1/refer_2_SSh/IM-0022-0001.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles:
+    attributes:
+      Modality: MR
+      ProtocolName: WIP refer_2_SSh
+      SeriesDescription: refer_2_SSh
+      ImageType: '[''ORIGINAL'', ''PRIMARY'', ''M_FFE'', ''M'', ''FFE'']'
+      SequenceName: ''
+      PulseSequenceName: T1TFE
+      SequenceVariant: SP
+      ScanningSequence: GR
+      MRAcquisitionType: 3D
+      SliceThickness: '3'
+      FlipAngle: '2'
+      EchoNumbers: '1'
+      EchoTime: '1.886'
+      EffectiveEchoTime: ''
+      RepetitionTime: '10'
+      InPlanePhaseEncodingDirection: ROW
+    bids:
+      task:
+      acq: ''
+      ce:
+      rec:
+      run: <<>>
+      echo: ''
+      flip: '1'
+      part:
+      - ''
+      - mag
+      - phase
+      - real
+      - imag
+      - 0
+      chunk:
+      suffix: VFA
+    meta: {}
+    events: {}
+
+  - provenance: /path/to/source_dataset/sub-001/ses-1/refer_30_SSh/IM-0026-0001.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles:
+    attributes:
+      Modality: MR
+      ProtocolName: WIP refer_30_SSh
+      SeriesDescription: refer_30_SSh
+      ImageType: '[''ORIGINAL'', ''PRIMARY'', ''M_FFE'', ''M'', ''FFE'']'
+      SequenceName: ''
+      PulseSequenceName: T1TFE
+      SequenceVariant: SP
+      ScanningSequence: GR
+      MRAcquisitionType: 3D
+      SliceThickness: '3'
+      FlipAngle: '30'
+      EchoNumbers: '1'
+      EchoTime: '2.064'
+      EffectiveEchoTime: ''
+      RepetitionTime: '10'
+      InPlanePhaseEncodingDirection: ROW
+    bids:
+      task:
+      acq: ''
+      ce:
+      rec:
+      run: <<>>
+      echo: ''
+      flip: '5'
+      part:
+      - ''
+      - mag
+      - phase
+      - real
+      - imag
+      - 0
+      chunk:
+      suffix: VFA
+    meta: {}
+    events: {}
+
+  - provenance: /path/to/source_dataset/sub-001/ses-1/refer_5_SSh/IM-0023-0001.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles:
+    attributes:
+      Modality: MR
+      ProtocolName: WIP refer_5_SSh
+      SeriesDescription: refer_5_SSh
+      ImageType: '[''ORIGINAL'', ''PRIMARY'', ''M_FFE'', ''M'', ''FFE'']'
+      SequenceName: ''
+      PulseSequenceName: T1TFE
+      SequenceVariant: SP
+      ScanningSequence: GR
+      MRAcquisitionType: 3D
+      SliceThickness: '3'
+      FlipAngle: '5'
+      EchoNumbers: '1'
+      EchoTime: '1.886'
+      EffectiveEchoTime: ''
+      RepetitionTime: '10'
+      InPlanePhaseEncodingDirection: ROW
+    bids:
+      task:
+      acq: ''
+      ce:
+      rec:
+      run: <<>>
+      echo: ''
+      flip: '2'
+      part:
+      - ''
+      - mag
+      - phase
+      - real
+      - imag
+      - 0
+      chunk:
+      suffix: VFA
+    meta: {}
+    events: {}
+
+  swi:
+  - provenance: /path/to/source_dataset/sub-001/ses-1/Ax_SWI/IM-0014-0001.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles:
+    attributes:
+      Modality: MR
+      ProtocolName: Ax SWI
+      SeriesDescription: Ax SWI
+      ImageType: '[''ORIGINAL'', ''PRIMARY'', ''PROJECTION IMAGE'', ''SW_M'', ''FFE'']'
+      SequenceName: ''
+      PulseSequenceName: T1FFE
+      SequenceVariant: SP
+      ScanningSequence: GR
+      EchoPulseSequence: GRADIENT
+      MRAcquisitionType: 3D
+      SliceThickness: '10'
+      FlipAngle: '17'
+      EchoNumbers: '1'
+      EchoTime: '0'
+      EffectiveEchoTime: ''
+      RepetitionTime: '31'
+      InPlanePhaseEncodingDirection: ''
+    bids:
+      task:
+      acq: ''
+      ce:
+      rec: minIP
+      run: <<>>
+      echo: ''
+      part:
+      - ''
+      - mag
+      - phase
+      - real
+      - imag
+      - 0
+      chunk:
+      suffix: swi
+    meta: {}
+    events: {}
+
+  - provenance: /path/to/source_dataset/sub-001/ses-1/Ax_SWI_MAG/IM-0016-0001.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles:
+    attributes:
+      Modality: MR
+      ProtocolName: Ax SWI MAG
+      SeriesDescription: Ax SWI MAG
+      ImageType: '[''ORIGINAL'', ''PRIMARY'', ''PROJECTION IMAGE'', ''SW_M'', ''FFE'']'
+      SequenceName: ''
+      PulseSequenceName: T1FFE
+      SequenceVariant: SP
+      ScanningSequence: GR
+      EchoPulseSequence: GRADIENT
+      MRAcquisitionType: 3D
+      SliceThickness: '0.9'
+      FlipAngle: '17'
+      EchoNumbers: '1'
+      EchoTime: '0'
+      EffectiveEchoTime: ''
+      RepetitionTime: '31'
+      InPlanePhaseEncodingDirection: ''
+    bids:
+      task:
+      acq: ''
+      ce:
+      rec:
+      run: <<>>
+      echo: ''
+      part:
+      - ''
+      - mag
+      - phase
+      - real
+      - imag
+      - 1
+      chunk:
+      suffix: swi
+    meta: {}
+    events: {}
+
+  - provenance: /path/to/source_dataset/sub-001/ses-1/Ax_SWI_PHASE/IM-0015-0001.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles:
+    attributes:
+      Modality: MR
+      ProtocolName: Ax SWI PHASE
+      SeriesDescription: Ax SWI PHASE
+      ImageType: '[''ORIGINAL'', ''PRIMARY'', ''PROJECTION IMAGE'', ''SW_P'', ''FFE'']'
+      SequenceName: ''
+      PulseSequenceName: T1FFE
+      SequenceVariant: SP
+      ScanningSequence: GR
+      EchoPulseSequence: GRADIENT
+      MRAcquisitionType: 3D
+      SliceThickness: '4'
+      FlipAngle: '17'
+      EchoNumbers: '1'
+      EchoTime: '0'
+      EffectiveEchoTime: ''
+      RepetitionTime: '31'
+      InPlanePhaseEncodingDirection: ''
+    bids:
+      task:
+      acq: ''
+      ce:
+      rec:
+      run: <<>>
+      echo: ''
+      part:
+      - ''
+      - mag
+      - phase
+      - real
+      - imag
+      - 2
+      chunk:
+      suffix: swi
+    meta: {}
+    events: {}
+
+  - provenance: /path/to/source_dataset/sub-001/ses-1/Ax_SWI_CS/IM-0013-0001.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles:
+    attributes:
+      Modality: MR
+      ProtocolName: WIP Ax SWI CS
+      SeriesDescription: Ax SWI CS
+      ImageType: '[''ORIGINAL'', ''PRIMARY'', ''SW_M_FFE'', ''SW_M'', ''FFE'']'
+      SequenceName: ''
+      PulseSequenceName: T1FFE
+      SequenceVariant: SP
+      ScanningSequence: GR
+      MRAcquisitionType: 3D
+      SliceThickness: '2'
+      FlipAngle: '17'
+      EchoNumbers: '1'
+      EchoTime: '0'
+      EffectiveEchoTime: ''
+      RepetitionTime: '31'
+      InPlanePhaseEncodingDirection: ROW
+    bids:
+      task:
+      acq: ''
+      ce:
+      rec:
+      run: <<>>
+      echo: ''
+      part:
+      - ''
+      - mag
+      - phase
+      - real
+      - imag
+      - 0
+      chunk:
+      suffix: swi
+    meta: {}
+    events: {}
+
+  - provenance: /path/to/source_dataset/sub-001/ses-1/FILT_PHA_Ax_SWI_MAG/IM-0017-0001.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles:
+    attributes:
+      Modality: MR
+      ProtocolName: FILT_PHA  Ax SWI MAG
+      SeriesDescription: FILT_PHA  Ax SWI MAG
+      ImageType: '[''ORIGINAL'', ''PRIMARY'', ''PROJECTION IMAGE'', ''SW_P'', ''FFE'']'
+      SequenceName: ''
+      PulseSequenceName: T1FFE
+      SequenceVariant: SP
+      ScanningSequence: GR
+      MRAcquisitionType: 3D
+      SliceThickness: '0.9'
+      FlipAngle: '17'
+      EchoNumbers: '1'
+      EchoTime: '0'
+      EffectiveEchoTime: ''
+      RepetitionTime: '31'
+      InPlanePhaseEncodingDirection: ''
+    bids:
+      task:
+      acq: ''
+      ce:
+      rec: filtpha
+      run: <<>>
+      echo: ''
+      part:
+      - ''
+      - mag
+      - phase
+      - real
+      - imag
+      - 2
+      chunk:
+      suffix: swi
+    meta: {}
+    events: {}
+
+  func: []
+
+  perf:
+  - provenance: /path/to/source_dataset/sub-001/ses-1/3D_pCASL_6mm/IM-0021-0001.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles:
+    attributes:
+      Modality: MR
+      ProtocolName: WIP 3D_pCASL_6mm
+      SeriesDescription: 3D_pCASL_6mm
+      ImageType: '[''ORIGINAL'', ''PRIMARY'', ''PERFUSION_FFE'', ''PERFUSION'', ''FFE'']'
+      SequenceName: ''
+      PulseSequenceName: GraSE
+      SequenceVariant: SK
+      ScanningSequence: GR
+      EchoPulseSequence: BOTH
+      MRAcquisitionType: 3D
+      SliceThickness: '6'
+      FlipAngle: '90'
+      EchoNumbers: '1'
+      EchoTime: '12.1'
+      EffectiveEchoTime: ''
+      RepetitionTime: '4326.201171875'
+      PhaseEncodingDirection: ''
+    bids:
+      acq: ''
+      rec: ''
+      dir: ''
+      run: <<>>
+      echo:
+      part:
+      - ''
+      - mag
+      - phase
+      - real
+      - imag
+      - 0
+      suffix: asl
+    meta:
+      ArterialSpinLabelingType: CASL / PCASL / PASL
+      PostLabelingDelay:
+      BackgroundSuppression:
+      M0Type: Separate / Included / Estimate / Absent
+      RepetitionTimePreparation:
+      VascularCrushing:
+      AcquisitionVoxelSize:
+      B0FieldSource:
+      B0FieldIdentifier:
+    events: {}
+
+  - provenance: /path/to/source_dataset/sub-001/ses-1/Ax_T1_DCE/IM-0027-0001.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles:
+    attributes:
+      Modality: MR
+      ProtocolName: WIP Ax T1 DCE
+      SeriesDescription: Ax T1 DCE
+      ImageType: '[''ORIGINAL'', ''PRIMARY'', ''M_FFE'', ''M'', ''FFE'']'
+      SequenceName: ''
+      PulseSequenceName: T1TFE
+      SequenceVariant: SP
+      ScanningSequence: GR
+      EchoPulseSequence: GRADIENT
+      MRAcquisitionType: 3D
+      SliceThickness: '3'
+      FlipAngle: '8'
+      EchoNumbers: '1'
+      EchoTime: '1.669'
+      EffectiveEchoTime: ''
+      RepetitionTime: '3.51090002059936'
+      PhaseEncodingDirection: ''
+    bids:
+      acq: DCE
+      rec: ''
+      dir: ''
+      run: <<>>
+      echo:
+      part:
+      - ''
+      - mag
+      - phase
+      - real
+      - imag
+      - 0
+      suffix: dce
+    meta:
+      B0FieldSource:
+      B0FieldIdentifier:
+    events: {}
+
+  - provenance: /path/to/source_dataset/sub-001/ses-1/Ax_T2_FFE_Perfusion/IM-0031-0001.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles:
+    attributes:
+      Modality: MR
+      ProtocolName: WIP Ax T2 FFE Perfusion
+      SeriesDescription: Ax T2 FFE Perfusion
+      ImageType: '[''ORIGINAL'', ''PRIMARY'', ''M_FFE'', ''M'', ''FFE'']'
+      SequenceName: ''
+      PulseSequenceName: FEEPI
+      SequenceVariant: SK
+      ScanningSequence: GR
+      EchoPulseSequence: GRADIENT
+      MRAcquisitionType: 2D
+      SliceThickness: '4'
+      FlipAngle: '75'
+      EchoNumbers: '1'
+      EchoTime: '40.001'
+      EffectiveEchoTime: ''
+      RepetitionTime: '773.242797851562'
+      PhaseEncodingDirection: ''
+    bids:
+      acq: DSC
+      rec: ''
+      dir: ''
+      run: <<>>
+      echo:
+      part:
+      - ''
+      - mag
+      - phase
+      - real
+      - imag
+      - 0
+      suffix: dsc
+    meta:
+      B0FieldSource:
+      B0FieldIdentifier:
+    events: {}
+
+  - provenance: /path/to/source_dataset/sub-001/ses-1/T2_PERFUSION/IM-0042-0001.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles:
+    attributes:
+      Modality: MR
+      ProtocolName: T2 PERFUSION
+      SeriesDescription: T2 PERFUSION
+      ImageType: '[''DERIVED'', ''SECONDARY'']'
+      SequenceName: ''
+      PulseSequenceName: ''
+      SequenceVariant: ''
+      ScanningSequence: ''
+      EchoPulseSequence: ''
+      MRAcquisitionType: ''
+      SliceThickness: ''
+      FlipAngle: ''
+      EchoNumbers: ''
+      EchoTime: ''
+      EffectiveEchoTime: ''
+      RepetitionTime: ''
+      PhaseEncodingDirection: ''
+    bids:
+      acq: ''
+      rec: derived
+      dir: ''
+      run: <<>>
+      echo:
+      part:
+      - ''
+      - mag
+      - phase
+      - real
+      - imag
+      - 0
+      suffix: dscbold
+    meta:
+      B0FieldSource:
+      B0FieldIdentifier:
+    events: {}
+
+  dwi:
+  - provenance: /path/to/source_dataset/sub-001/ses-1/DTI_64Dir_iso_32ch/IM-0007-0065.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles:
+    attributes:
+      Modality: MR
+      ProtocolName: WIP DTI_64Dir_iso_32ch
+      SeriesDescription: DTI_64Dir_iso_32ch
+      ImageType: '[''ORIGINAL'', ''PRIMARY'', ''M_SE'', ''M'', ''SE'']'
+      SequenceName: ''
+      PulseSequenceName: DwiSE
+      SequenceVariant: SK
+      ScanningSequence: SE
+      EchoPulseSequence: SPIN
+      MRAcquisitionType: 2D
+      SliceThickness: '2'
+      FlipAngle: '90'
+      EchoNumbers: '1'
+      EchoTime: '113.725'
+      EffectiveEchoTime: ''
+      RepetitionTime: '3065.68188476562'
+      PhaseEncodingDirection: ''
+    bids:
+      acq: dti
+      rec:
+      dir: ''
+      run: <<>>
+      part:
+      - ''
+      - mag
+      - phase
+      - real
+      - imag
+      - 0
+      chunk:
+      suffix: dwi
+    meta:
+      B0FieldSource:
+      B0FieldIdentifier:
+    events: {}
+
+  fmap: []
+  pet: []
+  eeg: []
+  ieeg: []
+  extra_data: []
+
+  exclude:
+  - provenance: /path/to/source_dataset/sub-001/ses-1/PresentationStates/IM-0046-0001-0001.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles:
+    attributes:
+      Modality: PR
+      ProtocolName: DEFAULT PRESENTATION STATE
+      SeriesDescription: DEFAULT PS SERIES
+      ImageType: ''
+      SequenceName: ''
+      PulseSequenceName: ''
+      SequenceVariant: ''
+      ScanningSequence: ''
+      MRAcquisitionType: ''
+      SliceThickness: ''
+      FlipAngle: ''
+      EchoNumbers: ''
+      EchoTime: ''
+      EffectiveEchoTime: ''
+      RepetitionTime: ''
+      InPlanePhaseEncodingDirection: ''
+    bids:
+      acq: DEFAULTPRESENTATIONSTATE
+      task: DEFAULTPSSERIES
+      echo: ''
+      suffix: ''
+    meta: {}
+    events: {}
+
+  - provenance: /path/to/source_dataset/sub-001/ses-1/Reg_-_DTI_high_iso_32chSHC_SENSE/IM-0008-0065.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles:
+    attributes:
+      Modality: MR
+      ProtocolName: Reg - DTI_high_iso_32chSHC SENSE
+      SeriesDescription: Reg - DTI_high_iso_32chSHC SENSE
+      ImageType: '[''ORIGINAL'', ''PRIMARY'', ''M_SE'', ''M'', ''SE'']'
+      SequenceName: ''
+      PulseSequenceName: DwiSE
+      SequenceVariant: SK
+      ScanningSequence: SE
+      MRAcquisitionType: 2D
+      SliceThickness: '2'
+      FlipAngle: '90'
+      EchoNumbers: '1'
+      EchoTime: '113.725'
+      EffectiveEchoTime: ''
+      RepetitionTime: '3065.68188476562'
+      InPlanePhaseEncodingDirection: COL
+    bids:
+      acq: RegDTIhighiso32chSHCSEN
+      task: RegDTIhighiso32chSHCSEN
+      echo: '1'
+      suffix: SE
+    meta: {}
+    events: {}
+
+  - provenance: /path/to/source_dataset/sub-001/ses-1/WIP_3D_pCASL_6mm_colour_20240614_084146.049SC_ImageView/IM-0020-0001.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles:
+    attributes:
+      Modality: MR
+      ProtocolName: WIP 3D_pCASL_6mm colour_20240614_084146.049SC_ImageView
+      SeriesDescription: WIP 3D_pCASL_6mm colour_20240614_084146.049SC_ImageView
+      ImageType: '[''DERIVED'', ''SECONDARY'']'
+      SequenceName: ''
+      PulseSequenceName: ''
+      SequenceVariant: ''
+      ScanningSequence: ''
+      MRAcquisitionType: ''
+      SliceThickness: ''
+      FlipAngle: ''
+      EchoNumbers: ''
+      EchoTime: ''
+      EffectiveEchoTime: ''
+      RepetitionTime: ''
+      InPlanePhaseEncodingDirection: ''
+    bids:
+      acq: WIP3DpCASL6mmcolour20240614084146049SCImageView
+      task: WIP3DpCASL6mmcolour20240614084146049SCImageView
+      echo: ''
+      suffix: ''
+      rec: DERIVED
+    meta: {}
+    events: {}
+
+  - provenance: /path/to/source_dataset/sub-001/ses-1/WIP_APT_10slices_colour_20240614_084042.885SC_ImageView/IM-0018-0001.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles:
+    attributes:
+      Modality: MR
+      ProtocolName: WIP APT_10slices colour_20240614_084042.885SC_ImageView
+      SeriesDescription: WIP APT_10slices colour_20240614_084042.885SC_ImageView
+      ImageType: '[''DERIVED'', ''SECONDARY'']'
+      SequenceName: ''
+      PulseSequenceName: ''
+      SequenceVariant: ''
+      ScanningSequence: ''
+      MRAcquisitionType: ''
+      SliceThickness: ''
+      FlipAngle: ''
+      EchoNumbers: ''
+      EchoTime: ''
+      EffectiveEchoTime: ''
+      RepetitionTime: ''
+      InPlanePhaseEncodingDirection: ''
+    bids:
+      acq: WIPAPT10slicescolour20240614084042885SCImageView
+      task: WIPAPT10slicescolour20240614084042885SCImageView
+      echo: ''
+      suffix: ''
+      rec: DERIVED
+    meta: {}
+    events: {}
+
+  - provenance: /path/to/source_dataset/sub-001/ses-1/WIP_Ax_T1_DCE/IM-0041-0001.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles:
+    attributes:
+      Modality: MR
+      ProtocolName: WIP Ax T1 DCE
+      SeriesDescription: WIP Ax T1 DCE
+      ImageType: '[''DERIVED'', ''SECONDARY'']'
+      SequenceName: ''
+      PulseSequenceName: ''
+      SequenceVariant: ''
+      ScanningSequence: ''
+      MRAcquisitionType: ''
+      SliceThickness: ''
+      FlipAngle: ''
+      EchoNumbers: ''
+      EchoTime: ''
+      EffectiveEchoTime: ''
+      RepetitionTime: ''
+      InPlanePhaseEncodingDirection: ''
+    bids:
+      acq: WIPAxT1DCE
+      task: WIPAxT1DCE
+      echo: ''
+      suffix: ''
+      rec: DERIVED
+    meta: {}
+    events: {}
+
+  - provenance: /path/to/source_dataset/sub-001/ses-1/dReg_-_DTI_high_iso_32chSHC_SENSE/IM-0009-0065.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles:
+    attributes:
+      Modality: MR
+      ProtocolName: dReg - DTI_high_iso_32chSHC SENSE
+      SeriesDescription: dReg - DTI_high_iso_32chSHC SENSE
+      ImageType: '[''ORIGINAL'', ''PRIMARY'', ''ADC_UNSPECIFIED'', ''ADC'', ''UNSPECIFIED'']'
+      SequenceName: ''
+      PulseSequenceName: DwiSE
+      SequenceVariant: SK
+      ScanningSequence: RM
+      MRAcquisitionType: 2D
+      SliceThickness: '2'
+      FlipAngle: '90'
+      EchoNumbers: '1'
+      EchoTime: '113.725'
+      EffectiveEchoTime: ''
+      RepetitionTime: '3065.68188476562'
+      InPlanePhaseEncodingDirection: COL
+    bids:
+      acq: dRegDTIhighiso32chSHCSENSE
+      task: dRegDTIhighiso32chSHCSENSE
+      echo: '1'
+      suffix: RM
+    meta: {}
+    events: {}
+
+  - provenance: /path/to/source_dataset/sub-001/ses-1/faReg_-_DTI_high_iso_32chSHC_SENSE/IM-0010-0001.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles:
+    attributes:
+      Modality: MR
+      ProtocolName: faReg - DTI_high_iso_32chSHC SENSE
+      SeriesDescription: faReg - DTI_high_iso_32chSHC SENSE
+      ImageType: '[''ORIGINAL'', ''PRIMARY'', ''FA_UNSPECIFIED'', ''FA'', ''UNSPECIFIED'']'
+      SequenceName: ''
+      PulseSequenceName: DwiSE
+      SequenceVariant: SK
+      ScanningSequence: RM
+      MRAcquisitionType: 2D
+      SliceThickness: '2'
+      FlipAngle: '90'
+      EchoNumbers: '1'
+      EchoTime: '113.725'
+      EffectiveEchoTime: ''
+      RepetitionTime: '3065.68188476562'
+      InPlanePhaseEncodingDirection: COL
+    bids:
+      acq: faRegDTIhighiso32chSHCSENSE
+      task: faRegDTIhighiso32chSHCSENSE
+      echo: '1'
+      suffix: RM
+    meta: {}
+    events: {}
+
+  - provenance: /path/to/source_dataset/sub-001/ses-1/facReg_-_DTI_high_iso_32chSHC_SENSE/IM-0011-0001-0001.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles:
+    attributes:
+      Modality: MR
+      ProtocolName: facReg - DTI_high_iso_32chSHC SENSE
+      SeriesDescription: facReg - DTI_high_iso_32chSHC SENSE
+      ImageType: '[''ORIGINAL'', ''PRIMARY'', ''FA_UNSPECIFIED'', ''FA'', ''UNSPECIFIED'']'
+      SequenceName: ''
+      PulseSequenceName: DwiSE
+      SequenceVariant: SK
+      ScanningSequence: RM
+      MRAcquisitionType: 2D
+      SliceThickness: '2'
+      FlipAngle: '90'
+      EchoNumbers: '1'
+      EchoTime: '113.725'
+      EffectiveEchoTime: ''
+      RepetitionTime: '3065.68188476562'
+      InPlanePhaseEncodingDirection: COL
+    bids:
+      acq: facRegDTIhighiso32chSHCSENSE
+      task: facRegDTIhighiso32chSHCSENSE
+      echo: '1'
+      suffix: RM
+    meta: {}
+    events: {}
+
+  - provenance: /path/to/source_dataset/sub-001/ses-1/isoReg_-_DTI_high_iso_32chSHC_SENSE/IM-0012-0130.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles:
+    attributes:
+      Modality: MR
+      ProtocolName: isoReg - DTI_high_iso_32chSHC SENSE
+      SeriesDescription: isoReg - DTI_high_iso_32chSHC SENSE
+      ImageType: '[''ORIGINAL'', ''PRIMARY'', ''M_SE'', ''M'', ''SE'']'
+      SequenceName: ''
+      PulseSequenceName: DwiSE
+      SequenceVariant: SK
+      ScanningSequence: SE
+      MRAcquisitionType: 2D
+      SliceThickness: '2'
+      FlipAngle: '90'
+      EchoNumbers: '1'
+      EchoTime: '113.725'
+      EffectiveEchoTime: ''
+      RepetitionTime: '3065.68188476562'
+      InPlanePhaseEncodingDirection: COL
+    bids:
+      acq: isoRegDTIhighiso32chSHCSEN
+      task: isoRegDTIhighiso32chSHCSEN
+      echo: '1'
+      suffix: SE
+    meta: {}
+    events: {}
+
+  - provenance: /path/to/source_dataset/sub-001/ses-1/ktransRegWIP_Ax_T1_DCE/IM-0028-0001.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles:
+    attributes:
+      Modality: MR
+      ProtocolName: ktransRegWIP Ax T1 DCE
+      SeriesDescription: ktransRegWIP Ax T1 DCE
+      ImageType: '[''DERIVED'', ''PRIMARY'', ''KTRANS'', ''KTRANS'', ''UNSPECIFIED'']'
+      SequenceName: ''
+      PulseSequenceName: T1TFE
+      SequenceVariant: SP
+      ScanningSequence: GR
+      MRAcquisitionType: 3D
+      SliceThickness: '3'
+      FlipAngle: '8'
+      EchoNumbers: '1'
+      EchoTime: '1.669'
+      EffectiveEchoTime: ''
+      RepetitionTime: '3.51090002059936'
+      InPlanePhaseEncodingDirection: ROW
+    bids:
+      acq: ktransRegWIPAxT1DCE
+      task: ktransRegWIPAxT1DCE
+      echo: '1'
+      suffix: GR
+      rec: DERIVED
+    meta: {}
+    events: {}
+
+  - provenance: /path/to/source_dataset/sub-001/ses-1/s2D_PRESS_144/IM-0047-0001.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles:
+    attributes:
+      Modality: MR
+      ProtocolName: WIP s2D_PRESS_144
+      SeriesDescription: s2D_PRESS_144
+      ImageType: '[''ORIGINAL'', ''PRIMARY'', ''SPECTROSCOPY'', ''NONE'']'
+      SequenceName: ''
+      PulseSequenceName: SPECTROSCOPY
+      SequenceVariant: ''
+      ScanningSequence: ''
+      MRAcquisitionType: ''
+      SliceThickness: '15'
+      FlipAngle: '90'
+      EchoNumbers: ''
+      EchoTime: ''
+      EffectiveEchoTime: '144.0'
+      RepetitionTime: '2000'
+      InPlanePhaseEncodingDirection: ''
+    bids:
+      acq: WIPs2DPRESS144
+      task: s2DPRESS144
+      echo: ''
+      suffix: ''
+    meta: {}
+    events: {}
+
+  - provenance: /path/to/source_dataset/sub-001/ses-1/t1/IM-0040-0001.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles:
+    attributes:
+      Modality: MR
+      ProtocolName: t1
+      SeriesDescription: t1
+      ImageType: '[''DERIVED'', ''SECONDARY'']'
+      SequenceName: ''
+      PulseSequenceName: ''
+      SequenceVariant: ''
+      ScanningSequence: ''
+      MRAcquisitionType: ''
+      SliceThickness: ''
+      FlipAngle: ''
+      EchoNumbers: ''
+      EchoTime: ''
+      EffectiveEchoTime: ''
+      RepetitionTime: ''
+      InPlanePhaseEncodingDirection: ''
+    bids:
+      acq: t1
+      task: t1
+      echo: ''
+      suffix: ''
+      rec: DERIVED
+    meta: {}
+    events: {}
+
+Presentation:
+  participant:
+    participant_id:
+      value: <<filepath:/source_dataset/sub-(.*?)/>>
+      meta:
+        Description: The unique participant identifier of the form sub-<label>, matching a participant entity found in the dataset
+    session_id:
+      value: <<filepath:/source_dataset/sub-.*?/ses-(.*?)/>>
+      meta:
+        Description: The session identifier of the form ses-<label>, matching a session found in the dataset
+  beh: []
+  eeg: []
+  ieeg: []
+  meg: []
+  nirs: []
+  func: []
+  extra_data: []
+  exclude: []
+
+Psychopy:
+  participant:
+    participant_id:
+      value: <<filepath:/source_dataset/sub-(.*?)/>>
+      meta:
+        Description: The unique participant identifier of the form sub-<label>, matching a participant entity found in the dataset
+    session_id:
+      value: <<filepath:/source_dataset/sub-.*?/ses-(.*?)/>>
+      meta:
+        Description: The session identifier of the form ses-<label>, matching a session found in the dataset
+  beh: []
+  eeg: []
+  ieeg: []
+  meg: []
+  nirs: []
+  func: []
+  extra_data: []
+  exclude: []
+
+Logdata:
+  participant:
+    participant_id:
+      value: <<filepath:/source_dataset/sub-(.*?)/>>
+      meta:
+        Description: The unique participant identifier of the form sub-<label>, matching a participant entity found in the dataset
+    session_id:
+      value: <<filepath:/source_dataset/sub-.*?/ses-(.*?)/>>
+      meta:
+        Description: The session identifier of the form ses-<label>, matching a session found in the dataset
+  beh: []
+  eeg: []
+  ieeg: []
+  meg: []
+  nirs: []
+  func: []
+  extra_data: []
+  exclude: []
+
+PAR:
+  participant:
+    participant_id:
+      value: <<filepath:/source_dataset/sub-(.*?)/>>
+      meta:
+        Description: The unique participant identifier of the form sub-<label>, matching a participant entity found in the dataset
+    session_id:
+      value: <<filepath:/source_dataset/sub-.*?/ses-(.*?)/>>
+      meta:
+        Description: The session identifier of the form ses-<label>, matching a session found in the dataset
+  anat: []
+  func: []
+  perf: []
+  dwi: []
+  fmap: []
+  extra_data: []
+  exclude: []
+
+SPAR:
+  participant:
+    participant_id:
+      value: <<filepath:/source_dataset/sub-(.*?)/>>
+      meta:
+        Description: The unique participant identifier of the form sub-<label>, matching a participant entity found in the dataset
+    session_id:
+      value: <<filepath:/source_dataset/sub-.*?/ses-(.*?)/>>
+      meta:
+        Description: The session identifier of the form ses-<label>, matching a session found in the dataset
+  mrs: []
+  extra_data: []
+  exclude: []
+
+Twix:
+  participant:
+    participant_id:
+      value: <<filepath:/source_dataset/sub-(.*?)/>>
+      meta:
+        Description: The unique participant identifier of the form sub-<label>, matching a participant entity found in the dataset
+    session_id:
+      value: <<filepath:/source_dataset/sub-.*?/ses-(.*?)/>>
+      meta:
+        Description: The session identifier of the form ses-<label>, matching a session found in the dataset
+    age:
+      value: <<PatientAge>>
+      meta:
+        Description: Age of the participant at the time of the acquired session
+        Units: year
+    sex:
+      value: <<PatientSex>>
+      meta:
+        Description: Sex of the participant
+        Levels:
+          M: male
+          F: female
+          O: other
+    height:
+      value: <<PatientSize>>
+      meta:
+        Description: Height of the participant
+        Units: meter
+    weight:
+      value: <<PatientWeight>>
+      meta:
+        Description: Weight of the participant
+        Units: kilogram
+  mrs: []
+  extra_data: []
+  exclude: []
+
+Pfile:
+  participant:
+    participant_id:
+      value: <<filepath:/source_dataset/sub-(.*?)/>>
+      meta:
+        Description: The unique participant identifier of the form sub-<label>, matching a participant entity found in the dataset
+    session_id:
+      value: <<filepath:/source_dataset/sub-.*?/ses-(.*?)/>>
+      meta:
+        Description: The session identifier of the form ses-<label>, matching a session found in the dataset
+    age:
+      value: <<rhr_rh_scan_date>>-<<rhe_dateofbirth>>
+      meta:
+        Description: Age of the participant at the time of the acquired session
+        Units: year
+    sex:
+      value: <<rhe_patsex>>
+      meta:
+        Description: Sex of the participant
+        Levels:
+          M: male
+          F: female
+          O: other
+  mrs: []
+  extra_data: []
+  exclude: []
+
+Nibabel:
+  participant:
+    participant_id:
+      value: <<filepath:/source_dataset/sub-(.*?)/>>
+      meta:
+        Description: The unique participant identifier of the form sub-<label>, matching a participant entity found in the dataset
+    session_id:
+      value: <<filepath:/source_dataset/sub-.*?/ses-(.*?)/>>
+      meta:
+        Description: The session identifier of the form ses-<label>, matching a session found in the dataset
+  anat: []
+  func: []
+  perf: []
+  dwi: []
+  fmap: []
+  extra_data: []
+  exclude: []

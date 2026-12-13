@@ -1,0 +1,17 @@
+# conda env create -f environment.yml && conda activate brain-tumor
+name: brain-tumor
+channels:
+  - https://fsl.fmrib.ox.ac.uk/fsldownloads/fslconda/public/
+  - conda-forge
+dependencies:
+  - python=3.11
+  - ants                 # N4, antsRegistration, antsMotionCorr
+  - fsl-mcflirt
+  - fsl-flirt            # flirt, convert_xfm
+  - fsl-avwutils         # fslmaths
+  - fsl-fast4            # tissue segmentation
+  - fsl-data_standard    # MNI152 templates (synthetic validation phantom)
+  - dcm2niix             # DICOM -> NIfTI for BIDScoin
+  - pip
+  - pip:
+      - -r requirements.txt

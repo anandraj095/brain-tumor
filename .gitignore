@@ -1,0 +1,35 @@
+# --- Patient data: never commit -------------------------------------------
+source_dataset/
+bid_dataset/sub-*/
+bid_dataset/participants.tsv
+bid_dataset/code/bidscoin/*.log
+bid_dataset/code/bidscoin/*.errors
+bid_dataset/code/bidscoin/*.tsv
+bid_dataset/derivatives/
+logs/
+*.dcm
+*.IMA
+
+# --- Pipeline outputs --------------------------------------------------------
+output/
+examples/synthetic_bids/
+examples/synthetic_ground_truth/
+examples/synthetic_output/
+examples/.cache/
+examples/*.log
+*.nii
+*.nii.gz
+!tests/data/*.nii.gz
+
+# --- Python ----------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.venv/
+.ipynb_checkpoints/
+
+# --- OS / editors ----------------------------------------------------------
+.DS_Store
+.vscode/
+.idea/

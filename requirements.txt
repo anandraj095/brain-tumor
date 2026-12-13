@@ -1,0 +1,17 @@
+# Python dependencies (install inside the conda env from environment.yml):
+#   pip install -r requirements.txt
+#
+# External tools are NOT pip-installable and come from environment.yml:
+#   ANTs (N4BiasFieldCorrection, antsRegistration, antsApplyTransforms, antsMotionCorr)
+#   FSL  (mcflirt, flirt, convert_xfm, fslmaths, fast)
+numpy>=1.26,<2.3
+scipy>=1.11
+nibabel>=5.2
+matplotlib>=3.8
+HD-BET>=2.0          # deep-learning skull stripping (downloads weights on first use)
+
+# DICOM -> BIDS conversion (only needed for raw scanner data; also needs dcm2niix)
+# bidscoin>=4.6
+
+# Development
+pytest>=8.0

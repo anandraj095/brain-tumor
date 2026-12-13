@@ -1,0 +1,7 @@
+BIDS dataset root for the brain-tumour MRI pipeline.
+
+Only the conversion settings are version-controlled:
+  code/bidscoin/bidsmap.yaml   scanner-specific DICOM -> BIDS mapping (Philips 3T tumour protocol)
+
+Subject folders (sub-*/), participants.tsv and BIDScoin logs are created locally by
+`python main.py` and are git-ignored because they contain patient data.
